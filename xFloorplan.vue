@@ -446,7 +446,15 @@ export default {
     // Start-up
     mounted() {
 
-          
+
+        // apply settings stored by the /settings page - works without Node-RED
+        var stored = localStorage.getItem("fp_settings");
+        if (stored !== null) {
+            try { this.applySettings(JSON.parse(stored)); }
+            catch (e) { /* ignore corrupt entry, defaults stay active */ }
+        }
+
+
         /** **REQUIRED** Start uibuilder comms with Node-RED */
         uibuilder.start('/home', '/uibuilder/vendor/socket.io')
 

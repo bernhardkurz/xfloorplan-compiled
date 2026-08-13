@@ -130,13 +130,21 @@ export default {
     methods: {
 
 
-    // -- Send the current settings to Node-RED to store and broadcast to all pages
+    // -- Store the current settings in the browser and (if available) sync them to Node-RED
     saveSettings: function() {
-        uibuilder.send({
-            'topic':    "settings_save",
-            'payload':  this.settings,
-            'page':     "xSettings",
-        });
+        //primary store - works standalone without any backend
+        localStorage.setItem("fp_settings", JSON.stringify(this.settings));
+
+        //optional sync to Node-RED via uibuilder, only if the app runs with one
+        if (typeof uibuilder !== "undefined") {
+            try {
+                uibuilder.send({
+                    'topic':    "settings_save",
+                    'payload':  this.settings,
+                    'page':     "xSettings",
+                });
+            } catch (e) { /* no uibuilder connection - localStorage is the store */ }
+        }
 
         //disable the save button for set time whilst request is processed
         this.settings_disable_save = true
@@ -189,22 +197,33 @@ export default {
     mounted() {
 
 
-        /** **REQUIRED** Start uibuilder comms with Node-RED */
-        uibuilder.start('/home', '/uibuilder/vendor/socket.io')
+        // load stored settings from the browser - primary store, no backend needed
+        var stored = localStorage.getItem("fp_settings");
+        if (stored !== null) {
+            try { this.settings = Object.assign({}, this.settings, JSON.parse(stored)); }
+            catch (e) { /* ignore corrupt entry, defaults stay active */ }
+        }
 
-        // msg is updated when a standard msg is received from Node-RED
-        uibuilder.onChange('msg', (msg) => {
-        if (msg.page == "xSettings" && this.$route.path == "/settings") {                               //only run code if correct message type has been received
+        // optional Node-RED sync via uibuilder, only if the app runs with one
+        if (typeof uibuilder !== "undefined") {
+            try {
+                uibuilder.start('/home', '/uibuilder/vendor/socket.io')
 
-          if (msg.fp_settings          != undefined)  {this.settings = Object.assign({}, this.settings, msg.fp_settings)}
+                // msg is updated when a standard msg is received from Node-RED
+                uibuilder.onChange('msg', (msg) => {
+                if (msg.page == "xSettings" && this.$route.path == "/settings") {                       //only run code if correct message type has been received
 
-        }});
+                  if (msg.fp_settings          != undefined)  {this.settings = Object.assign({}, this.settings, msg.fp_settings)}
 
-        // request the stored settings from Node-RED
-        uibuilder.send({
-            'cacheControl': "REPLAY",
-            'page':         "xSettings",
-        });
+                }});
+
+                // request the stored settings from Node-RED
+                uibuilder.send({
+                    'cacheControl': "REPLAY",
+                    'page':         "xSettings",
+                });
+            } catch (e) { /* no uibuilder available - localStorage is the store */ }
+        }
 
     }, // --- End of mounted hook --- //
 
