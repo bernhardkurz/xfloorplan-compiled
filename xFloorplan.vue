@@ -10,7 +10,10 @@
         <div id="floorplan" style="position:absolute; left: 100px; width: 1720px; top:66px; height:35em; background:url(../../src/images/groundfloor.PNG);">
 
             <!-- ****************** RELOAD PAGE BUTTON ****************** -->
-            <div style="position:absolute; width:150px;  left:1550px; top:12px;" > <button style="color:grey; font-size:80% !important;" v-on:click="reloadPage()"> Reload Page </button></div> 
+            <div style="position:absolute; width:150px;  left:1550px; top:12px;" > <button style="color:grey; font-size:80% !important;" v-on:click="reloadPage()"> Reload Page </button></div>
+
+            <!-- ****************** SETTINGS PAGE BUTTON ****************** -->
+            <div style="position:absolute; width:150px;  left:1550px; top:42px;" > <button style="color:grey; font-size:80% !important;" v-on:click="goToSettings()"> Settings </button></div>
 
 
 
@@ -384,6 +387,25 @@ export default {
 
 
 
+    //Apply settings received from Node-RED (stored via the /settings page)
+    applySettings: function(settings) {
+        if (settings.lighting_disable_timer_single != undefined)  {this.lighting_disable_timer_single = Number(settings.lighting_disable_timer_single)}
+        if (settings.lighting_disable_timer_group  != undefined)  {this.lighting_disable_timer_group  = Number(settings.lighting_disable_timer_group)}
+        if (settings.duration                      != undefined)  {this.duration                      = Number(settings.duration)}
+        if (settings.show_brightness_values        != undefined)  {this.light_table.forEach(light => light.brightness_hide = settings.show_brightness_values)}
+        if (settings.led_on_colour                 != undefined)  {document.documentElement.style.setProperty('--led-on-colour',  settings.led_on_colour)}
+        if (settings.led_off_colour                != undefined)  {document.documentElement.style.setProperty('--led-off-colour', settings.led_off_colour)}
+      },
+
+
+
+    //Navigate to the settings page
+    goToSettings(){
+    this.$router.push('/settings')
+      },
+
+
+
     //Refresh entire floorplan page
     reloadPage(){
     window.location.reload()
@@ -424,7 +446,15 @@ export default {
     // Start-up
     mounted() {
 
-          
+
+        // apply settings stored by the /settings page - works without Node-RED
+        var stored = localStorage.getItem("fp_settings");
+        if (stored !== null) {
+            try { this.applySettings(JSON.parse(stored)); }
+            catch (e) { /* ignore corrupt entry, defaults stay active */ }
+        }
+
+
         /** **REQUIRED** Start uibuilder comms with Node-RED */
         uibuilder.start('/home', '/uibuilder/vendor/socket.io')
 
@@ -433,6 +463,7 @@ export default {
         if (msg.page == "xFloorplan" && this.$route.path == "/xFloorplan") {                            //only run code if correct message type has been received
 
           if (msg.fp_light_table        != undefined)  {this.light_table         = msg.fp_light_table}
+          if (msg.fp_settings           != undefined)  {this.applySettings(msg.fp_settings)}
 
         }});
 
