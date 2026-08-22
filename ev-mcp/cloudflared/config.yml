@@ -1,0 +1,19 @@
+# Beispiel-Konfiguration für cloudflared im "config file"-Modus.
+#
+# Der Compose-Stack nutzt standardmäßig den einfacheren Token-Modus
+# (CLOUDFLARE_TUNNEL_TOKEN in .env, Ingress wird im Zero-Trust-Dashboard
+# gepflegt) — diese Datei ist die Alternative für lokal versionierte
+# Ingress-Regeln. Dann in docker-compose.yml das command umstellen auf:
+#   command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
+# und dieses Verzeichnis read-only nach /etc/cloudflared mounten.
+#
+# Credentials (Tunnel-JSON) gehören NICHT ins Repo — nur ins Volume/.env.
+
+tunnel: <TUNNEL-UUID>
+credentials-file: /etc/cloudflared/<TUNNEL-UUID>.json
+
+ingress:
+  # Subdomain mit Bernhard abstimmen — Vorschlag: ev-mcp.<domain>
+  - hostname: ev-mcp.example.com
+    service: http://ev-mcp:8000
+  - service: http_status:404

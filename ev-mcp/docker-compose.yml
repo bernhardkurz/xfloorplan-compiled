@@ -1,0 +1,32 @@
+# EV-Charging-MCP auf docker01
+#
+# Exposition ausschließlich über Cloudflare Tunnel — keine ports:-Einträge,
+# kein Portforwarding am Router. cloudflared erreicht den MCP-Server über
+# das interne Compose-Netz (http://ev-mcp:8000/mcp).
+#
+# Portabilität: alles Stateful liegt im Named Volume ev-mcp-data, alle
+# Secrets/Hostspezifika in .env — der Stack zieht ohne Umbau auf jeden Host um.
+
+services:
+  ev-mcp:
+    build: .
+    container_name: ev-mcp
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - CACHE_DB_PATH=/data/cache.db
+    volumes:
+      - ev-mcp-data:/data
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: ev-mcp-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    env_file: .env
+    depends_on:
+      ev-mcp:
+        condition: service_healthy
+
+volumes:
+  ev-mcp-data:
