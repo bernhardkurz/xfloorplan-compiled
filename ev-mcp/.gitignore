@@ -1,0 +1,6 @@
+# Secrets bleiben lokal
+.env
+# Python-Artefakte
+__pycache__/
+*.pyc
+venv/
