@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="system-ui, sans-serif">
+  <rect width="900" height="620" fill="#fafaf7"/>
+  <text x="450" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#222">Meiko FV130.2 — Anordnung Niveaumessung Tank (B3)</text>
+  <text x="450" y="58" text-anchor="middle" font-size="13" fill="#666">Prinzipskizze nach Schaltplan 9538312 — kein Original-Werksbild</text>
+
+  <!-- machine outline -->
+  <rect x="60" y="90" width="500" height="470" fill="none" stroke="#888" stroke-width="2" rx="6"/>
+  <text x="75" y="112" font-size="13" fill="#888">Maschinengehäuse (Frontverkleidung unten abnehmen)</text>
+
+  <!-- tank -->
+  <path d="M110 170 L510 170 L510 330 L470 380 L150 380 L110 330 Z" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="310" y="230" text-anchor="middle" font-size="16" font-weight="600" fill="#1d4ed8">Waschtank</text>
+  <line x1="110" y1="290" x2="510" y2="290" stroke="#3b82f6" stroke-dasharray="6 4"/>
+  <text x="500" y="284" text-anchor="end" font-size="12" fill="#1d4ed8">Soll-Niveau</text>
+
+  <!-- fill valve top -->
+  <rect x="560" y="130" width="90" height="44" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="4"/>
+  <text x="605" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">Y1</text>
+  <text x="605" y="165" text-anchor="middle" font-size="11" fill="#b91c1c">Füllventil</text>
+  <path d="M560 152 L510 152 L510 170" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <path d="M650 152 L700 152" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="705" y="156" font-size="11" fill="#b91c1c">Wasserzulauf</text>
+
+  <!-- air trap at tank bottom -->
+  <rect x="270" y="380" width="80" height="58" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" rx="5"/>
+  <text x="310" y="404" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Luftfalle</text>
+  <text x="310" y="420" text-anchor="middle" font-size="10" fill="#92400e">(Druckkammer)</text>
+  <circle cx="310" cy="380" r="7" fill="#dbeafe" stroke="#d97706" stroke-width="1.5"/>
+  <text x="360" y="452" font-size="11" fill="#92400e">← sitzt UNTEN am Tankboden, Öffnung zum Tank</text>
+  <text x="360" y="468" font-size="11" fill="#92400e">hier setzt sich Kalk/Fett/Schmutz ab → reinigen!</text>
+
+  <!-- hose to sensor -->
+  <path d="M350 420 C 430 420, 470 480, 560 480" fill="none" stroke="#d97706" stroke-width="3"/>
+  <text x="430" y="505" font-size="11" fill="#92400e">dünner Luftschlauch — trocken, knickfrei, dicht</text>
+
+  <!-- sensor / electronics -->
+  <rect x="560" y="440" width="220" height="120" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" rx="6"/>
+  <text x="670" y="466" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">Elektronikraum</text>
+  <rect x="580" y="478" width="90" height="34" fill="#fff" stroke="#7c3aed" rx="4"/>
+  <text x="625" y="492" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">B3 / P</text>
+  <text x="625" y="505" text-anchor="middle" font-size="9" fill="#5b21b6">Drucksensor</text>
+  <rect x="680" y="478" width="86" height="34" fill="#fff" stroke="#7c3aed" rx="4"/>
+  <text x="723" y="492" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">XA10</text>
+  <text x="723" y="505" text-anchor="middle" font-size="9" fill="#5b21b6">MIKE2-E/A1</text>
+  <line x1="670" y1="495" x2="680" y2="495" stroke="#7c3aed" stroke-width="2"/>
+  <text x="670" y="540" text-anchor="middle" font-size="10" fill="#5b21b6">Steigt das Wasser, drückt das Luftpolster auf B3 → MIKE2 schließt Y1</text>
+
+  <!-- principle box -->
+  <rect x="590" y="200" width="250" height="180" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" rx="6"/>
+  <text x="715" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Fehlerbild bei dir</text>
+  <text x="602" y="248" font-size="11" fill="#166534">Y1 stromlos → schließt ✓</text>
+  <text x="602" y="266" font-size="11" fill="#166534">→ Ventil mechanisch i.O.</text>
+  <text x="602" y="290" font-size="11" fill="#166534">MIKE2 sieht kein Niveau, weil:</text>
+  <text x="602" y="308" font-size="11" fill="#166534">• Luftfalle zugesetzt (häufigste), oder</text>
+  <text x="602" y="326" font-size="11" fill="#166534">• Schlauch undicht/geknickt/Wasser, oder</text>
+  <text x="602" y="344" font-size="11" fill="#166534">• Sensor B3 bzw. Leitung XA10 defekt</text>
+  <text x="602" y="368" font-size="11" font-weight="600" fill="#166534">→ in dieser Reihenfolge prüfen</text>
+</svg>

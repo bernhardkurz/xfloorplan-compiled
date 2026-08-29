@@ -63,3 +63,43 @@ MIKE2-Steuerung. Steckerleisten laut Plan:
 | Y3 | Druckminderungs-Ventil |
 
 M4 ist im Plan als „(Option)" markiert; Dosierung bauseits RP/KP über X0-Klemmen möglich.
+
+## Niveaumessung Tank (B3) — Funktionsprinzip
+
+![Anordnung Luftfalle / B3](luftfalle-anordnung.svg)
+
+Die Luftfalle (Druckkammer) sitzt unten am Tankboden, ein dünner Luftschlauch führt zum
+Drucksensor B3 an XA10 der MIKE2. Steigendes Wasser komprimiert das Luftpolster; über den
+Druck erkennt die Steuerung das Niveau und schließt Y1. Zugesetzte Kammer, undichter/geknickter
+Schlauch oder Wasser im Schlauch → Steuerung sieht dauerhaft „leer" → Y1 bleibt offen.
+
+## Unterlagen
+
+Externe Quellen (Stand 2026-08; PDFs bei Gelegenheit nach `unterlagen/` herunterladen):
+
+- [Explosionszeichnung / Ersatzteile FV130.2 — gastroparts.com](https://www.gastroparts.com/de/pan-utensilwaschmaschinen-meiko-fv1302-zeichnung-175209)
+- [Betriebsanleitung FV 130.2 / FV 250.2 (PDF, meinemeiko.ch)](https://www.meinemeiko.ch/wp-content/uploads/2021/03/FV_130_2_FV_250_2_Betriebsanleitung_kpl__ab_2002_06.pdf)
+- [US-Manual FV 130.2 (PDF, meiko.com)](https://www.meiko.com/fileadmin/editor_upload/meiko.us/Downloads/Pot_and_Pan_washers/FV_130.2/Manual_FV_130-2.pdf)
+- [Betriebsanleitung auf ManualsLib (online blätterbar)](https://www.manualslib.de/manual/459486/Meiko-Fv-130-2.html)
+- [MEIKO Partnernet Download FV 130.2 / FV 250.2](https://partnernet.meiko-global.com/download/1230/de)
+
+## Störungs-Log
+
+### 2026-08-29 — Füllventil Y1 schließt nicht selbständig
+
+**Fehlerbild:** Y1 bleibt offen, Maschine füllt weiter; schließt erst, wenn Y1 stromlos gemacht wird.
+
+**Diagnose bisher:**
+- Y1 stromlos → Ventil schließt ⇒ Ventil mechanisch i.O. (Membran/Sitz dicht),
+  die MIKE2 hält Y1 aktiv bestromt.
+- ⇒ Steuerung bekommt kein Niveau-Signal. Verdacht in dieser Reihenfolge:
+  1. **Luftfalle B3 zugesetzt** (Kalk/Fett am Tankboden) — häufigste Ursache
+  2. Luftschlauch geknickt, undicht oder Wasser darin
+  3. Sensor B3 bzw. Verkabelung zu XA10 defekt
+  4. Falls Überfüllung schon in der Boiler-Füllphase: S2 (Niveau Boiler, XA5) prüfen
+
+**Nächster Schritt:** Luftfalle abschrauben und reinigen, Schlauch ausblasen (nicht spülen),
+Probelauf. Sensortest: bei abgezogenem Schlauch leicht in den B3-Anschluss pusten —
+Steuerung muss reagieren (Y1 fällt ab).
+
+**Lösung:** _offen — wird nach Reparatur ergänzt._
