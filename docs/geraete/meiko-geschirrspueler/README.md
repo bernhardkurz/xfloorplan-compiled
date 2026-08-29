@@ -73,9 +73,28 @@ Drucksensor B3 an XA10 der MIKE2. Steigendes Wasser komprimiert das Luftpolster;
 Druck erkennt die Steuerung das Niveau und schließt Y1. Zugesetzte Kammer, undichter/geknickter
 Schlauch oder Wasser im Schlauch → Steuerung sieht dauerhaft „leer" → Y1 bleibt offen.
 
+### Ersatzteile Niveauregelung (Ersatzteilliste Abschnitt 06.07, Seite 12)
+
+![Explosionszeichnung Niveauregelung 06.07](niveauregelung-0607.png)
+
+| Pos | Ident-Nr. | Bezeichnung |
+|---|---|---|
+| 1 | 9537961 | Drucksensor (B3, „Level Switch") |
+| 2 | 9500044 | Schlauchklemme silber |
+| 3 | 0260006 | Schlauch klarsicht Ø5 |
+| 4 | 9601265 | Schlauchhalter |
+| 5 | 9500045 | Schlauchklemme gelb |
+| 6 | 9515957 | Mutter 3/8" |
+| 7 | 9515964 | Dichtung |
+| 8 | **9515955** | **Luftfalle** („Air Trap") |
+
 ## Unterlagen
 
-Externe Quellen (Stand 2026-08; PDFs bei Gelegenheit nach `unterlagen/` herunterladen):
+Lokal in [`unterlagen/`](unterlagen/):
+
+- [`ersatzteilliste-fv130-2.pdf`](unterlagen/ersatzteilliste-fv130-2.pdf) — Ersatzteilliste mit Explosionszeichnungen (400V 50Hz 3P / MIKE 2, zwei Ausgaben: 2002/2004 und 2005/2012). Niveauregelung: Abschnitt 06.07 (S. 12 bzw. 35), Magnetventil/Aquastop: 04.10 (S. 11), Einbauboiler: 08.32 (S. 14)
+
+Externe Quellen (Stand 2026-08):
 
 - [Explosionszeichnung / Ersatzteile FV130.2 — gastroparts.com](https://www.gastroparts.com/de/pan-utensilwaschmaschinen-meiko-fv1302-zeichnung-175209)
 - [Betriebsanleitung FV 130.2 / FV 250.2 (PDF, meinemeiko.ch)](https://www.meinemeiko.ch/wp-content/uploads/2021/03/FV_130_2_FV_250_2_Betriebsanleitung_kpl__ab_2002_06.pdf)
